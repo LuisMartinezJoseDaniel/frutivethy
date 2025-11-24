@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -68,14 +67,14 @@ export default function AccountDetailsCard({ user }: AccountDetailsCardProps) {
           </div>
 
           {/* Action Button */}
-          <div className="pt-4">
+          {/* <div className="pt-4">
             <Button
               variant="outline"
               className="w-full border-border text-foreground hover:bg-muted bg-transparent"
             >
               Editar Detalles
             </Button>
-          </div>
+          </div> */}
         </div>
       </CardContent>
     </Card>

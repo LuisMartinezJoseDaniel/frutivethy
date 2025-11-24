@@ -40,7 +40,7 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
   return (
     <Dialog key={product.id}>
       <DialogTrigger asChild>
-        <Card className="group overflow-hidden bg-card text-card-foreground rounded-xl shadow-sm border border-border hover:shadow-md transition-shadow">
+        <Card className="cursor-pointer group overflow-hidden bg-card text-card-foreground rounded-xl shadow-sm border border-border hover:shadow-md transition-shadow">
           {/* Imagen */}
           <div className="relative overflow-hidden bg-muted h-64">
             <Image
@@ -94,7 +94,7 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
                 setIsAddingToCart(false);
               }}
               disabled={isAddingToCart}
-              className="w-full bg-primary text-primary-foreground hover:opacity-90"
+              className="w-full bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
               {isAddingToCart ? "Agregando..." : "Agregar al carrito"}

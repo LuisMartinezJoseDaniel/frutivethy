@@ -60,23 +60,39 @@ const Navbar = () => {
           >
             Productos
           </Link>
-          <a href="#nosotros" className="hover:text-primary transition-colors">
+          <Link
+            href="/#nosotros"
+            className="hover:text-primary transition-colors"
+          >
             Nosotros
-          </a>
-          <a
-            href="#te-liofilizamos"
+          </Link>
+          <Link
+            href="/#te-liofilizamos"
             className="hover:text-primary transition-colors"
           >
             Te liofilizamos
-          </a>
-          <a href="#contacto" className="hover:text-primary transition-colors">
+          </Link>
+          <Link
+            href="/#contacto"
+            className="hover:text-primary transition-colors"
+          >
             Contacto
-          </a>
+          </Link>
         </div>
 
         {/* Acciones lado derecho */}
         <div className="flex items-center gap-4">
-          <Button size="sm" className="hidden md:inline-flex">
+          <Button
+            size="sm"
+            className="hidden md:inline-flex"
+            onClick={() => {
+              const phone = "529512120327";
+              const message = encodeURIComponent(
+                "¡Hola! Vi tu sitio Frúvethy y quiero más información 😄🍓"
+              );
+              window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+            }}
+          >
             WhatsApp
           </Button>
 

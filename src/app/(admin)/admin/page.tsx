@@ -5,6 +5,8 @@ import {
 } from "@/actions/get-dashboard-data";
 import { DashboardLayout } from "@/components/admin/dashboard-layout";
 
+export const revalidate = 2;
+
 export const metadata = {
   title: "E-commerce Dashboard",
   description: "Enterprise dashboard for business analytics and management",

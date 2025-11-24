@@ -1,18 +1,51 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, searchParams } = req.nextUrl;
 
   const isProfileRoute = pathname.startsWith("/perfil");
   const isAdminRoute = pathname.startsWith("/admin");
   const isCheckoutRoute = pathname.startsWith("/checkout");
+  const isLoginRoute = pathname.startsWith("/login");
 
-  // Solo protegemos estas rutas
-  if (!isProfileRoute && !isAdminRoute && !isCheckoutRoute) {
+  const isProtectedRoute = isProfileRoute || isAdminRoute || isCheckoutRoute;
+
+  // 1) Caso especial: /login
+  if (isLoginRoute) {
+    const apiMeUrl = new URL("/api/me", req.url);
+
+    const meRes = await fetch(apiMeUrl.toString(), {
+      headers: {
+        cookie: req.headers.get("cookie") ?? "",
+      },
+      cache: "no-store",
+    });
+
+    // Si no está autenticado → que vea la página de login normal
+    if (!meRes.ok) {
+      return NextResponse.next();
+    }
+
+    const data = await meRes.json();
+    const user = data.user;
+
+    // Sin usuario → dejarlo en /login
+    if (!user) {
+      return NextResponse.next();
+    }
+
+    // Ya autenticado → redirigir a "from" o al home
+    const from = searchParams.get("from") || "/";
+    const redirectUrl = new URL(from, req.url);
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  // 2) Si no es ruta protegida, dejar pasar
+  if (!isProtectedRoute) {
     return NextResponse.next();
   }
 
-  // Llamamos a /api/me para saber si hay usuario autenticado
+  // 3) Para rutas protegidas (perfil/admin/checkout), validar sesión
   const apiMeUrl = new URL("/api/me", req.url);
 
   const meRes = await fetch(apiMeUrl.toString(), {
@@ -22,7 +55,7 @@ export async function middleware(req: NextRequest) {
     cache: "no-store",
   });
 
-  // Si /api/me devuelve 401 o error → redirigimos a login
+  // No autenticado → mandar a /login con ?from
   if (!meRes.ok) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("from", pathname);
@@ -38,7 +71,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Si es ruta /admin, validamos que sea admin de WP/Woo
+  // 4) Validación extra para /admin
   if (isAdminRoute) {
     const roles: string[] = user.roles ?? [];
     const isAdmin =
@@ -52,10 +85,10 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  // /perfil y /checkout solo necesitan estar logeados
+  // 5) /perfil y /checkout: con estar logueado basta
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/perfil/:path*", "/admin/:path*", "/checkout/:path*"],
+  matcher: ["/perfil/:path*", "/admin/:path*", "/checkout/:path*", "/login"],
 };
