@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react"; // 1. Importar Suspense
 
 type Mode = "login" | "register";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const [mode, setMode] = useState<Mode>("login");
 
   const [email, setEmail] = useState("");
@@ -18,9 +18,8 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useSearchParams(); // Este hook es el causante del requisito de Suspense
 
-  // Ruta a la que queremos volver tras login
   const from = searchParams.get("from") || "/perfil";
 
   const handleLogin = async () => {
@@ -151,5 +150,17 @@ export default function LoginPage() {
         </button>
       </form>
     </div>
+  );
+}
+
+// 3. Exportamos un componente padre que envuelve el contenido en Suspense
+export default function LoginPage() {
+  return (
+    // El fallback puede ser un spinner o simplemente null
+    <Suspense
+      fallback={<div className="text-center py-10">Cargando formulario...</div>}
+    >
+      <LoginFormContent />
+    </Suspense>
   );
 }
