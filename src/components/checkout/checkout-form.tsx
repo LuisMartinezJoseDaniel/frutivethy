@@ -451,7 +451,7 @@ export function CheckoutForm({
       <Button
         type="submit"
         size="lg"
-        className="w-full"
+        className="w-full cursor-pointer"
         disabled={isSubmitting || items.length === 0}
       >
         {isSubmitting ? "Procesando..." : "Confirmar pedido"}

@@ -21,6 +21,7 @@ export function useCurrentUser() {
 
       if (res.ok) {
         const data = await res.json();
+
         setUser(data.user);
         setOrders(data.orders ?? []);
       } else {

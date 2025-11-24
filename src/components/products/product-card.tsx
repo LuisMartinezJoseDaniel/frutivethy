@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { toast } from "@/hooks/use-toast";
 import { useCart } from "@/lib/cart-context";
 import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
@@ -36,6 +37,25 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
     .replace(/<[^>]*>/g, "")
     .substring(0, 100)
     .concat("...");
+
+  const handleAddToCart = () => {
+    setIsAddingToCart(true);
+    addToCart(
+      {
+        productId: product.id,
+        name: product.name,
+        price: Number(product.price),
+        imageUrl,
+      },
+      1
+    );
+    setIsAddingToCart(false);
+
+    toast({
+      title: "Producto agregado",
+      description: `${product.name} se añadió al carrito.`,
+    });
+  };
 
   return (
     <Dialog key={product.id}>
@@ -80,19 +100,7 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
           {/* Botón */}
           <CardFooter className="p-4 pt-0">
             <Button
-              onClick={() => {
-                setIsAddingToCart(true);
-                addToCart(
-                  {
-                    productId: product.id,
-                    name: product.name,
-                    price: Number(product.price),
-                    imageUrl: imageUrl,
-                  },
-                  1
-                );
-                setIsAddingToCart(false);
-              }}
+              onClick={handleAddToCart}
               disabled={isAddingToCart}
               className="w-full bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
             >
@@ -150,17 +158,7 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
           <Button
             size="lg"
             className="w-full text-lg cursor-pointer"
-            onClick={() =>
-              addToCart(
-                {
-                  productId: product.id,
-                  name: product.name,
-                  price: Number(product.price),
-                  imageUrl: imageUrl,
-                },
-                1
-              )
-            }
+            onClick={handleAddToCart}
           >
             Agregar al carrito
           </Button>

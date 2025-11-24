@@ -1,7 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { BarChart3, LogOut, Package, Settings, Users } from "lucide-react";
+import { useCurrentUser } from "@/hooks/use-current-user";
+import { BarChart3, LogOut, Package, Users } from "lucide-react";
+import { useRouter } from "next/dist/client/components/navigation";
 import Link from "next/link";
 
 const menuItems = [
@@ -12,6 +14,22 @@ const menuItems = [
 ];
 
 export function AdminSidebar() {
+  const { logout } = useCurrentUser();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (e) {
+      console.error("Error en logout", e);
+    } finally {
+      logout();
+      router.replace("/");
+    }
+  };
   return (
     <aside className="w-64 bg-white border-r border-border p-6 flex flex-col">
       {/* Logo */}
@@ -42,7 +60,7 @@ export function AdminSidebar() {
 
       {/* Bottom Actions */}
       <div className="space-y-2 border-t border-border pt-4">
-        <Button
+        {/* <Button
           variant="ghost"
           className="w-full justify-start text-foreground hover:bg-slate-100"
           asChild
@@ -51,13 +69,17 @@ export function AdminSidebar() {
             <Settings className="w-5 h-5" />
             <span>Settings</span>
           </Link>
-        </Button>
+        </Button> */}
         <Button
           variant="ghost"
           className="w-full justify-start text-foreground hover:bg-slate-100"
           asChild
         >
-          <Link href="#" className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-3"
+            onClick={handleLogout}
+          >
             <LogOut className="w-5 h-5" />
             <span>Logout</span>
           </Link>

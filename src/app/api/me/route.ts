@@ -24,6 +24,7 @@ export async function GET() {
   }
 
   const user = await wpRes.json();
+
   const customerId = user.id;
   try {
     const { data } = await api.get("orders", {
