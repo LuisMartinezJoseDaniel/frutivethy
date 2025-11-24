@@ -5,7 +5,7 @@ import {
 } from "@/actions/get-dashboard-data";
 import { DashboardLayout } from "@/components/admin/dashboard-layout";
 
-export const revalidate = 2;
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "E-commerce Dashboard",

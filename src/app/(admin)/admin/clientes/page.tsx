@@ -4,6 +4,8 @@ import { CustomersKpiGrid } from "@/components/admin/clients/customers-kpi-grid"
 import { CustomersTable } from "@/components/admin/clients/customers-table";
 import { Card } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export default async function ClientesPage() {
   const { customers, kpis } = await getAdminCustomersData();
 

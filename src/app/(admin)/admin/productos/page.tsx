@@ -1,6 +1,7 @@
 // app/admin/productos/page.tsx
 import { getAdminProductsData } from "@/actions/get-admin-products-data";
 import { ProductsClient } from "@/components/admin/products/products-client";
+export const dynamic = "force-dynamic";
 
 export default async function ProductosPage() {
   const { products, kpis, lowStockProducts } = await getAdminProductsData();

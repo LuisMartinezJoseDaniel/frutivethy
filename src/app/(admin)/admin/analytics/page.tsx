@@ -8,6 +8,8 @@ import { SalesHeatmap } from "@/components/admin/analytics/sales-heatmap";
 import { TopProductsChart } from "@/components/admin/analytics/top-products-chart";
 import { Card } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export default async function AnalyticsPage() {
   // por ahora fijamos periodo a "30days"; luego lo conectamos con los filtros
   const analytics = await getAdvancedAnalyticsData("30days");
